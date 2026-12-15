@@ -1,6 +1,6 @@
 # Rejoindre TerraCraft
 
-**Adresse du serveur : `terre1.falixsrv.me`** · Minecraft Java **26.3** avec Fabric · le pack doit avoir la même
+**Le serveur public est en pause** (l'ancienne adresse ne répond plus) : lance ton propre serveur avec `serveur-local/start-fabric.sh` · Minecraft Java **26.3** avec Fabric · le pack doit avoir la même
 version que le serveur (affichée dans la liste des serveurs).
 
 ## Méthode 1 — le pack (recommandée, 2 minutes)
@@ -26,7 +26,7 @@ Multijoueur si tu n'en as pas encore. Choisis ensuite le profil **fabric-loader-
 ## Méthode 3 — à la main
 
 Le dossier [`mods/`](mods/LISEZMOI.md) contient les mods du client ; son `LISEZMOI.md` explique les trois étapes
-(Fabric, script pour les cartes Xaero, copie des `.jar`). Ajoute ensuite le serveur `terre1.falixsrv.me`.
+(Fabric, script pour les cartes Xaero, copie des `.jar`). Ajoute ensuite l'adresse de ton serveur.
 
 ## Après une mise à jour du serveur
 

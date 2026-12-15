@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banniere.svg" alt="TerraCraft — la Terre réelle après la chute, de Paris à la Lune et Mars" width="100%">
+  <img src="docs/assets/banniere-pixel.svg" alt="TerraCraft — la Terre réelle après la chute, de Paris à la Lune et Mars" width="100%">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
   <img alt="En français" src="https://img.shields.io/badge/langue-fran%C3%A7ais-2f6fd0">
 </p>
 
-<h3 align="center">🌍 Adresse du serveur : <code>terre1.falixsrv.me</code></h3>
+<p align="center">🌙 <b>Le serveur public est en pause.</b> Le mod fonctionne : on peut le lancer sur son propre serveur (voir plus bas).</p>
 
 <p align="center">
   <a href="https://github.com/propann/TerraCraft/releases/latest/download/TerraCraft-client.mrpack"><b>⬇ Télécharger le pack client</b></a>
@@ -48,7 +48,7 @@ raffinerie… puis tu construis ton vaisseau et tu pars pour l'orbite, la Lune e
 1. Installe **[Prism Launcher](https://prismlauncher.org/)** (gratuit) ou **Modrinth App**, connecte ton compte Microsoft.
 2. Télécharge **[TerraCraft-client.mrpack](https://github.com/propann/TerraCraft/releases/latest/download/TerraCraft-client.mrpack)**.
 3. *Ajouter une instance → Importer* → choisis le fichier.
-4. Lance l'instance → **Multijoueur** : **TerraCraft** (`terre1.falixsrv.me`) est déjà dans la liste.
+4. Lance l'instance → **Multijoueur**, puis ajoute l'adresse de ton serveur TerraCraft. Le serveur public étant en pause, le plus simple est d'en lancer un chez soi : `serveur-local/start-fabric.sh` (voir [`serveur-local/`](serveur-local/README.md)).
 
 Le pack installe Fabric, les mods et les cartes Xaero. Autres méthodes (launcher officiel, installation à la main) :
 **[REJOINDRE.md](REJOINDRE.md)** et le dossier **[`mods/`](mods/LISEZMOI.md)**, toujours aligné sur la dernière version.
@@ -90,6 +90,19 @@ Chaque version passe une batterie de tests avant d'arriver sur le serveur :
 - **Star** ⭐ le dépôt pour nous soutenir, **Watch → Releases** pour être prévenu de chaque nouvelle version.
 - Les nouveautés de chaque version s'affichent aussi en jeu, à la connexion.
 - Une idée, un bug ? `/signaler` en jeu, ou une [issue](https://github.com/propann/TerraCraft/issues).
+
+## 🧰 Dans les coulisses
+
+TerraCraft, c'est aussi un **vrai serveur à faire tourner**, pensé pour accueillir des joueurs. Ce que ça m'a obligé à mettre en place :
+
+| Besoin | Ce qui existe |
+|---|---|
+| Ne jamais casser le serveur en publiant | Chaque version passe une **CI GitHub Actions** : contrôle des ressources, compilation, **démarrage d'un vrai serveur**, puis une partie complète jouée par 3 faux joueurs (92 vérifications) |
+| Déployer sans intervention | Après fusion sur `main`, la CI met à jour une branche de déploiement que l'hébergeur copie à la racine du serveur |
+| Savoir de quelle machine on a besoin | Mesures de génération et de mémoire : **3 Go** de RAM minimum jusqu'à 5 joueurs, **5 Go** pour 10 ([mesures](docs/mesures-generation.md)) |
+| Ne pas perdre le monde | Sauvegardes, **restauration testée**, écriture des données sans état intermédiaire ([fiabilisation](docs/fiabilisation.md)) |
+| Garder la main sur qui fait quoi | Rôles joueurs, modérateurs, opérateurs ; signalements `/signaler` ; journal des transactions dans la console ([permissions](docs/permissions.md)) |
+| Des versions qui ne bougent pas toutes seules | Mods tiers figés dans `tools/mods.lock.json`, identiques sur le serveur et dans le pack |
 
 ## 📚 Documentation
 
@@ -139,8 +152,6 @@ Compiler et installer en local : `geo-mod/build-mod.sh` (avec `CLIENT_MODS_DIR=�
 Mods tiers : versions figées dans `tools/mods.lock.json`, identiques sur le serveur et dans le pack.
 Pour les mettre à jour : `python3 tools/install_mods.py --update-lock`, tester, puis commiter.
 
+📖 **Campagne** : [TERRA EXODUS — Les Vestiges d’Orion](docs/univers/terra-exodus.md) · [guide de campagne](docs/terra-exodus-jeu.md)
+
 <p align="center"><sub>Données cartographiques © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL), tuiles <a href="https://openfreemap.org">OpenFreeMap</a>, relief AWS Terrain Tiles, météo <a href="https://open-meteo.com">Open-Meteo</a>. Minecraft est une marque de Mojang ; projet non officiel.</sub></p>
-
-
-Campagne : [TERRA EXODUS — Les Vestiges d’Orion](docs/univers/terra-exodus.md).
-Livret de départ et commandes : [guide de campagne](docs/terra-exodus-jeu.md).
